@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Prediction Input</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Predict Data Point</h1>
+        <p class="description">Enter the metrics below to process data through the trained Ridge Regression pipeline.</p>
+        
+        <form action="{{ url_for('predict_data_point') }}" method="post">
+            <div class="form-group">
+                <label for="Temperature">Temperature (°C)</label>
+                <input type="text" id="Temperature" name="Temperature" required placeholder="e.g. 32">
+            </div>
+            
+            <div class="form-group">
+                <label for="RH">RH (%)</label>
+                <input type="text" id="RH" name="RH" required placeholder="e.g. 57">
+            </div>
+            
+            <div class="form-group">
+                <label for="Ws">Wind Speed (km/h)</label>
+                <input type="text" id="Ws" name="Ws" required placeholder="e.g. 14">
+            </div>
+            
+            <div class="form-group">
+                <label for="Rain">Rain (mm)</label>
+                <input type="text" id="Rain" name="Rain" required placeholder="e.g. 0.0">
+            </div>
+            
+            <div class="form-group">
+                <label for="FFMC">FFMC Index</label>
+                <input type="text" id="FFMC" name="FFMC" required placeholder="e.g. 88.2">
+            </div>
+            
+            <div class="form-group">
+                <label for="DMC">DMC Index</label>
+                <input type="text" id="DMC" name="DMC" required placeholder="e.g. 22.5">
+            </div>
+            
+            <div class="form-group">
+                <label for="ISI">ISI Index</label>
+                <input type="text" id="ISI" name="ISI" required placeholder="e.g. 6.4">
+            </div>
+            
+            <div class="form-group">
+                <label for="Classes">Classes</label>
+                <input type="text" id="Classes" name="Classes" required placeholder="e.g. 1">
+            </div>
+            
+            <div class="form-group" style="grid-column: span 2;">
+                <label for="Region">Region</label>
+                <input type="text" id="Region" name="Region" required placeholder="e.g. 0">
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn">Run Prediction Matrix</button>
+            </div>
+
+            {% if result is not none %}
+            <div class="result-box">
+                <span class="result-title">Model Result Output:</span>
+                <span class="result-value">{{ result }}</span>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+</html>

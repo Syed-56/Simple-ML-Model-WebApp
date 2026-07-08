@@ -1,0 +1,145 @@
+/* Clean Reset & Variable Definitions */
+:root {
+    --bg-color: #f9fafb;         /* Soft, off-white background */
+    --card-bg: #ffffff;          /* Pure white for containers */
+    --text-main: #111827;        /* Deep charcol/black for readability */
+    --text-muted: #6b7280;       /* Soft gray for descriptions/labels */
+    --border-color: #e5e7eb;     /* Thin, subtle grid lines */
+    --accent-color: #10b981;     /* Premium Emerald Green accent (fits ML/data) */
+    --accent-hover: #059669;
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Elegant, Flat Card Architecture */
+.container {
+    background-color: var(--card-bg);
+    padding: 48px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
+}
+
+p.description {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 32px;
+}
+
+/* Minimalist Grid Form Controls */
+form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Splitting into clean 2-column layout */
+    gap: 20px;
+}
+
+/* Spanning specific fields full width if needed, or keeping it uniform */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Make the submit button span across both columns */
+.form-actions {
+    grid-column: span 2;
+    margin-top: 12px;
+}
+
+label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #9ca3af; /* Gentle focus, no aggressive neon glows */
+    box-shadow: 0 0 0 4px rgba(229, 231, 235, 0.5);
+}
+
+/* Premium Button Architecture */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px 24px;
+    background-color: var(--text-main); /* Dark slate/black button for that premium dev look */
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.15s ease;
+}
+
+.btn:hover {
+    background-color: #1f2937;
+}
+
+/* Refined Success/Output Box */
+.result-box {
+    grid-column: span 2;
+    margin-top: 24px;
+    padding: 20px;
+    background-color: #f0fdf4; /* Very faint green tint */
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #166534;
+}
+
+.result-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #15803d;
+}
